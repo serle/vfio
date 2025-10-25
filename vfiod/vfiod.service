@@ -1,0 +1,24 @@
+[Unit]
+Description=VFIO Resource Manager Daemon
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/vfiod
+Restart=always
+RestartSec=2
+
+# Preserve state on stop (SIGTERM)
+KillMode=mixed
+KillSignal=SIGTERM
+
+# State directory (tmpfs, cleared on reboot)
+RuntimeDirectory=vfiod
+RuntimeDirectoryMode=0755
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

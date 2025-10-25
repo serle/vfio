@@ -1,0 +1,25 @@
+[package]
+name = "vfiod"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "vfiod"
+path = "src/main.rs"
+
+[dependencies]
+libvfio = { path = "../libvfio" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+uuid = { version = "1", features = ["v4", "serde"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+libc = "0.2"
+lazy_static = "1.4"
+
+[build-dependencies]
+pkg-config = "0.3"
